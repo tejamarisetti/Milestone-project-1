@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard - Exam Result</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        /* Full-page gradient background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Central container */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons container */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Button styling */
+        .buttons a {
+            text-decoration: none;
+        }
+
+        .buttons button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .buttons button:hover {
+            background: #6a11cb;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Dashboard</h2>
+
+    <p>
+        You scored
+        <b th:text="${score}">0</b>
+        out of
+        <b th:text="${totalQuestions}">0</b>.
+    </p>
+
+    <div class="buttons">
+        <a th:href="@{/start-exam}">
+            <button type="button">Take Another Exam</button>
+        </a>
+
+        <a th:href="@{/logout}">
+            <button type="button">Logout</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

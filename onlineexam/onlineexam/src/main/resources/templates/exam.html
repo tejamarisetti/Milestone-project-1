@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Start Exam</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: black;
+        }
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+        .exam-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            z-index: 10;
+        }
+        .timer {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+        .question {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="exam-container">
+    <h1>Exam in Progress</h1>
+    <div class="timer" id="timer">Time Left: 10:00</div>
+    <div class="question">
+        <p>Q1. What is the capital of France?</p>
+        <input type="text" placeholder="Answer">
+    </div>
+    <button onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    // 3D background
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({alpha:true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+    const geometry = new THREE.BufferGeometry();
+    const vertices = [];
+    for(let i=0;i<5000;i++){
+        vertices.push((Math.random()-0.5)*2000,(Math.random()-0.5)*2000,(Math.random()-0.5)*2000);
+    }
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    const material = new THREE.PointsMaterial({size:2});
+    const particles = new THREE.Points(geometry, material);
+    scene.add(particles);
+    camera.position.z = 500;
+    function animate(){ requestAnimationFrame(animate); particles.rotation.x += 0.0005; particles.rotation.y += 0.001; renderer.render(scene,camera); }
+    animate();
+    window.addEventListener('resize', () => { camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+
+    // Timer: 10 minutes countdown
+    let totalTime = 10 * 60; // seconds
+    const timerEl = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(totalTime/60);
+        let seconds = totalTime % 60;
+        timerEl.innerText = `Time Left: ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        totalTime--;
+        if(totalTime < 0){
+            clearInterval(countdown);
+            alert("Time's up! Submitting exam...");
+            submitExam();
+        }
+    },1000);
+
+    function submitExam() {
+        alert("Exam submitted!");
+        window.location.href = '/dashboard';
+    }
+</script>
+</body>
+</html>

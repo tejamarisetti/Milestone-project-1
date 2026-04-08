@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        table { width: 80%; margin: auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        h2 { text-align: center; margin-top: 20px; }
+        a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h2>User Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Last Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.email}">email@example.com</td>
+                <td th:text="${user.role}">ROLE_USER</td>
+                <td th:text="${user.lastScore}">0</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="text-align:center; margin-top:20px;">
+        <a th:href="@{/dashboard}">Back to Dashboard</a>
+    </div>
+</body>
+</html>
